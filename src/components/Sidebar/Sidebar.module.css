@@ -1,0 +1,42 @@
+.sidebar{
+    flex: 0.2;
+    background-color: #0b0b5a;
+    color: white;
+    height: 100vh;
+    flex-shrink: 0;
+}
+
+.SidebarIcon{
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.SideBarHeading{
+    font-size: 26px;
+}
+
+.SidebarOptionsHolder{
+    margin-top: 30px;
+
+}
+
+
+.SidebarOptions{
+    padding: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 22px;
+    cursor: pointer;
+    color: white;
+    text-decoration: none;
+}
+
+.SelectedOption{
+    background-color: rgb(72, 72, 222);
+
+}
