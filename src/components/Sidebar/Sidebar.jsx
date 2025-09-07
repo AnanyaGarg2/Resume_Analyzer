@@ -6,8 +6,22 @@ import HistoryIcon from '@mui/icons-material/History';
 import SupervisorAccountIcon from '@mui/icons-material/SupervisorAccount';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { Link, useLocation } from "react-router-dom";
-const Sidebar=()=>{
+import { doSignOut } from "../../firebase/auth";
+import { useNavigate } from "react-router-dom";
 
+
+const Sidebar=()=>{
+    const navigate = useNavigate();
+
+const handleLogout = async (e) => {
+    e.preventDefault();
+  try {
+    await doSignOut(); 
+    navigate('/login');
+  } catch (error) {
+    console.error("Error signing out:", error);
+  }
+};
 
     const location = useLocation();
     console.log(location);
@@ -35,10 +49,10 @@ const Sidebar=()=>{
                     <span>Admin</span>
                     </Link>
 
-                    <div className={styles.SidebarOptions}>
+                    <Link to={'/login'} className={styles.SidebarOptions} onClick={handleLogout} style={{cursor:'pointer'}}>
                     < LogoutIcon style={{fontSize:'20px'}}></LogoutIcon>
                     <span>LogOut</span>
-                    </div>
+                    </Link>
 
                </div>
 

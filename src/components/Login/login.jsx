@@ -24,7 +24,11 @@ const Login = () => {
     if (userLoggedIn) {
       navigate("/dashboard");
     }
+     else{
+    navigate("/login");
+  }
   }, [userLoggedIn, navigate]);
+ 
 
   const handleEmailLogin = async (e) => {
     e.preventDefault();
